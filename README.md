@@ -142,13 +142,13 @@ class Config extends AbstractConfig
     #[ENV('PROD_DB_PASSWORD')]
     public const string DB_PASSWORD = '';
     /**
-     * The value of PROD_DB_HOST from 'settings.ini' file will be 
+     * The value of PROD_DB_HOST from 'config/settings.ini' file will be 
      * substituted when running a create-config command
      * */ 
     #[INI('PROD_DB_HOST')]
     public const string DB_HOST = '';
     /**
-     * The value of PROD_DB_NAME from 'custom.ini file will be 
+     * The value of PROD_DB_NAME from 'config/custom.ini' file will be 
      * substituted when running a create-config command
      * */ 
     #[INI('PROD_DB_NAME', 'custom.ini')]
@@ -157,11 +157,13 @@ class Config extends AbstractConfig
 ```
 Attribute notation will force `create-config` command to obtain values from specified sources and place them in the generated configuration file.
 
+INI files are read from the project's `config/` folder: `settings.ini` by default, or the file name you pass as the second argument. To read from another folder, pass a `path` argument, relative to the project root, for example `#[INI('PROD_DB_NAME', 'custom.ini', 'deploy/')]`. A missing `settings.ini` leaves the constant `null`, while a missing file you named explicitly stops `create-config` with an error.
+
 This powerful mechanism allows you to generate environment-specific configurations using your favorite cloud service without the risk of exposing sensitive data when shipping your code.
 
 Note, however, that generated configuration must be stored as a file on the server (i.e. in a docker container) in order to be parsed by PHP interpreter, although since the entire configuration is implemented as language constants, it's immutable by design. This prevents many attack vectors and therefore has advantage over more traditional .env files.
 
-If you prefer to use .env files to store your configuration parameters, you may still do so in combination with `create-config` feature, following the `#INI(<variable>)` approach described in the example above.
+If you prefer to use .env files to store your configuration parameters, you may still do so in combination with `create-config` feature, following the `#[INI(<variable>, '.env')]` approach described in the example above and keeping the `.env` file in `config/`.
 
 We hope that you and your DevOps engineer will appreciate this little feature.
 
