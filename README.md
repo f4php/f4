@@ -2,6 +2,8 @@
 
 This is a default skeleton Web Application that uses F4, a lightweight PHP/PostgreSQL-based web development framework.
 
+Recipes for F4 and its packages are at [f4php.org](https://f4php.org/).
+
 # Requirements
 
 To configure and run your app using F4 you will need:
